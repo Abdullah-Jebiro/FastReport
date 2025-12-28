@@ -1,0 +1,103 @@
+﻿// تحميل التقرير (فاضي أو فيه Matrix)
+using FastReport;
+using FastReport.Export.PdfSimple;
+using FastReport.Matrix;
+using FastReport.Table;
+using FastReport.Utils;
+using System.Data;
+using System.Reflection;
+
+
+Report report = new Report();
+report.Load("C:\\Projects\\dotnet\\FastReport\\FastReport\\Untitled.frx");
+
+// إنشاء DataTable وقت التشغيل
+DataTable dt = new DataTable("DynamicTable");
+dt.Columns.Add("Category", typeof(string));
+dt.Columns.Add("Product", typeof(string));
+dt.Columns.Add("Sales", typeof(decimal));
+
+dt.Rows.Add("Electronics", "Phone", 500);
+dt.Rows.Add("Electronics", "Laptop", 1200);
+dt.Rows.Add("Clothes", "Shirt", 35);
+dt.Rows.Add("Clothes", "Jeans", 80);
+
+// تمرير البيانات للتقرير
+report.RegisterData(dt, "DynamicTable");
+report.GetDataSource("DynamicTable").Enabled = true;
+
+// الوصول إلى الـ Matrix وربطه يدويًا
+var matrix = report.FindObject("Matrix1") as FastReport.Matrix.MatrixObject;
+if (matrix != null)
+{
+    matrix.DataSource = report.GetDataSource("DynamicTable");
+
+    // تنظيف أي إعدادات قديمة
+    matrix.Rows.Clear();
+    matrix.Columns.Clear();
+
+    // حاول مسح مجموعة الخلايا (قد تُسمى Cells أو Data أو Measures بحسب الإصدار)
+    foreach (var name in new[] { "Cells", "Data", "Measures" })
+    {
+        var p = matrix.GetType().GetProperty(name, BindingFlags.Public | BindingFlags.Instance);
+        if (p?.GetValue(matrix) is System.Collections.IList list)
+        {
+            list.Clear();
+            break;
+        }
+    }
+
+    static void SetExpressionOrText(object obj, string expression)
+    {
+        var t = obj.GetType();
+        var exprProp = t.GetProperty("Expression") ?? t.GetProperty("Text");
+        exprProp?.SetValue(obj, expression);
+    }
+
+    static void AddDescriptor(System.Collections.IList collection, string expression, System.Type descriptorType)
+    {
+        // ابحث عن الدالة Add (قد تكون معرفة في BaseCollection بوسيط من النوع Base)
+        var add = collection.GetType().GetMethods()
+                        .FirstOrDefault(m => m.Name == "Add" && m.GetParameters().Length == 1);
+        if (add == null)
+            throw new("لم يتم العثور على الدالة Add لمجموعة Matrix");
+
+        var instance = Activator.CreateInstance(descriptorType)!;
+        SetExpressionOrText(instance, expression);
+
+        // Add يقبل FastReport.Base عادة، وتمرير النوع المشتق يعمل
+        add.Invoke(collection, new[] { instance });
+    }
+
+    // إضافة صفوف
+    AddDescriptor(matrix.Rows, "[DynamicTable.Category]", typeof(MatrixHeaderDescriptor));
+
+    // إضافة أعمدة
+    AddDescriptor(matrix.Columns, "[DynamicTable.Product]", typeof(MatrixHeaderDescriptor));
+
+    // إضافة خلية القيمة إلى المجموعة الصحيحة
+    System.Collections.IList? cellsList = null;
+    foreach (var name in new[] { "Cells", "Data", "Measures" })
+    {
+        var p = matrix.GetType().GetProperty(name, BindingFlags.Public | BindingFlags.Instance);
+        if (p?.GetValue(matrix) is System.Collections.IList list)
+        {
+            cellsList = list;
+            break;
+        }
+    }
+
+    if (cellsList != null)
+    {
+        AddDescriptor(cellsList, "[DynamicTable.Sales]", typeof(MatrixCellDescriptor));
+    }
+
+    // ضروري جدًا في الإصدارات الحديثة
+    matrix.BuildTemplate();
+}
+
+// عرض التقرير
+report.Prepare();
+using PDFSimpleExport pdf = new PDFSimpleExport();
+string outputPath = "Report.pdf";
+report.Export(pdf, outputPath);

@@ -1,0 +1,132 @@
+C:\Projects\dotnet\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.csproj.AssemblyReference.cache
+C:\Projects\dotnet\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\dotnet\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.AssemblyInfoInputs.cache
+C:\Projects\dotnet\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.AssemblyInfo.cs
+C:\Projects\dotnet\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.csproj.CoreCompileInputs.cache
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\MatrixTestApp.exe
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\MatrixTestApp.deps.json
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\MatrixTestApp.runtimeconfig.json
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\MatrixTestApp.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\MatrixTestApp.pdb
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\FastReport.Compat.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\FastReport.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\FastReport.OpenSource.Export.PdfSimple.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\Microsoft.CodeAnalysis.VisualBasic.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\Microsoft.Win32.SystemEvents.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\System.Drawing.Common.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\runtimes\win\lib\netcoreapp3.0\Microsoft.Win32.SystemEvents.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\runtimes\unix\lib\netcoreapp3.0\System.Drawing.Common.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\bin\Debug\net9.0\runtimes\win\lib\netcoreapp3.0\System.Drawing.Common.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTe.0B1F2883.Up2Date
+C:\Projects\dotnet\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\obj\Debug\net9.0\refint\MatrixTestApp.dll
+C:\Projects\dotnet\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.pdb
+C:\Projects\dotnet\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.genruntimeconfig.cache
+C:\Projects\dotnet\FastReport\MatrixTestApp\obj\Debug\net9.0\ref\MatrixTestApp.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\MatrixTestApp.exe
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\MatrixTestApp.deps.json
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\MatrixTestApp.runtimeconfig.json
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\MatrixTestApp.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\MatrixTestApp.pdb
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\FastReport.Compat.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\FastReport.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\FastReport.OpenSource.Export.PdfSimple.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\Microsoft.CodeAnalysis.VisualBasic.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\Microsoft.Win32.SystemEvents.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\System.Drawing.Common.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\runtimes\win\lib\netcoreapp3.0\Microsoft.Win32.SystemEvents.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\runtimes\unix\lib\netcoreapp3.0\System.Drawing.Common.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\bin\Debug\net9.0\runtimes\win\lib\netcoreapp3.0\System.Drawing.Common.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.csproj.AssemblyReference.cache
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.AssemblyInfoInputs.cache
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.AssemblyInfo.cs
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.csproj.CoreCompileInputs.cache
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTe.0B1F2883.Up2Date
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\obj\Debug\net9.0\refint\MatrixTestApp.dll
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.pdb
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\obj\Debug\net9.0\MatrixTestApp.genruntimeconfig.cache
+C:\Programming\Hussein Projects\FastReport\FastReport\MatrixTestApp\obj\Debug\net9.0\ref\MatrixTestApp.dll

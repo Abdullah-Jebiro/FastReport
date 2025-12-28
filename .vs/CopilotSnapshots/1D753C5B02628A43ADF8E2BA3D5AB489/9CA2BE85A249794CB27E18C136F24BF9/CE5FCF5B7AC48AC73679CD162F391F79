@@ -1,0 +1,218 @@
+﻿// تحميل التقرير (فاضي أو فيه Matrix)
+using FastReport;
+using FastReport.Export.PdfSimple;
+using FastReport.Matrix;
+using FastReport.Table;
+using FastReport.Utils;
+using System.Data;
+using System.Reflection;
+
+
+Report report = new Report();
+report.Load("C:\\Projects\\dotnet\\FastReport\\FastReport\\Untitled.frx");
+
+// إنشاء DataTable وقت التشغيل
+DataTable dt = new DataTable("DynamicTable");
+dt.Columns.Add("Category", typeof(string));
+dt.Columns.Add("Product", typeof(string));
+dt.Columns.Add("Sales", typeof(decimal));
+
+dt.Rows.Add("Electronics", "Phone", 500);
+dt.Rows.Add("Electronics", "Laptop", 1200);
+dt.Rows.Add("Clothes", "Shirt", 35);
+dt.Rows.Add("Clothes", "Jeans", 80);
+
+// تمرير البيانات للتقرير
+report.RegisterData(dt, "DynamicTable");
+report.GetDataSource("DynamicTable").Enabled = true;
+
+// الوصول إلى الـ Matrix وتكوينها برمجياً
+var matrix = report.FindObject("Matrix1") as FastReport.Matrix.MatrixObject;
+if (matrix != null)
+{
+    // ربط مصدر البيانات
+    matrix.DataSource = report.GetDataSource("DynamicTable");
+    
+    // لا تمسح المجموعات - بل تأكد من وجود عنصر واحد على الأقل في كل مجموعة
+    // وعدّل تعبيراته فقط
+    
+    try
+    {
+        // التعامل مع Rows (الصفوف)
+        var rowsProp = matrix.GetType().GetProperty("Rows");
+        var rows = rowsProp?.GetValue(matrix);
+        
+        if (rows != null)
+        {
+            // احصل على عدد العناصر
+            var countProp = rows.GetType().GetProperty("Count");
+            int rowCount = (int)(countProp?.GetValue(rows) ?? 0);
+            
+            object? rowDesc = null;
+            if (rowCount == 0)
+            {
+                // إذا لم توجد عناصر، أضف واحداً
+                var addMethod = rows.GetType().GetMethod("Add", BindingFlags.Public | BindingFlags.Instance, null, Type.EmptyTypes, null);
+                rowDesc = addMethod?.Invoke(rows, null);
+                Console.WriteLine("✓ تم إنشاء صف جديد");
+            }
+            else
+            {
+                // استخدم العنصر الأول الموجود
+                var itemProp = rows.GetType().GetProperty("Item", new[] { typeof(int) });
+                rowDesc = itemProp?.GetValue(rows, new object[] { 0 });
+                Console.WriteLine("✓ تم استخدام الصف الموجود");
+            }
+            
+            // عيّن التعبير للصف
+            if (rowDesc != null)
+            {
+                rowDesc.GetType().GetProperty("Expression")?.SetValue(rowDesc, "[DynamicTable.Category]");
+                Console.WriteLine("✓ تم تعيين تعبير الصف: Category");
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"✗ خطأ في إعداد الصفوف: {ex.Message}");
+    }
+    
+    try
+    {
+        // التعامل مع Columns (الأعمدة)
+        var colsProp = matrix.GetType().GetProperty("Columns");
+        var cols = colsProp?.GetValue(matrix);
+        
+        if (cols != null)
+        {
+            var countProp = cols.GetType().GetProperty("Count");
+            int colCount = (int)(countProp?.GetValue(cols) ?? 0);
+            
+            object? colDesc = null;
+            if (colCount == 0)
+            {
+                var addMethod = cols.GetType().GetMethod("Add", BindingFlags.Public | BindingFlags.Instance, null, Type.EmptyTypes, null);
+                colDesc = addMethod?.Invoke(cols, null);
+                Console.WriteLine("✓ تم إنشاء عمود جديد");
+            }
+            else
+            {
+                var itemProp = cols.GetType().GetProperty("Item", new[] { typeof(int) });
+                colDesc = itemProp?.GetValue(cols, new object[] { 0 });
+                Console.WriteLine("✓ تم استخدام العمود الموجود");
+            }
+            
+            if (colDesc != null)
+            {
+                colDesc.GetType().GetProperty("Expression")?.SetValue(colDesc, "[DynamicTable.Product]");
+                Console.WriteLine("✓ تم تعيين تعبير العمود: Product");
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"✗ خطأ في إعداد الأعمدة: {ex.Message}");
+    }
+    
+    try
+    {
+        // التعامل مع Data/Cells (القيم)
+        var dataProp = matrix.GetType().GetProperty("Data") ?? matrix.GetType().GetProperty("Cells");
+        var data = dataProp?.GetValue(matrix);
+        
+        if (data != null)
+        {
+            var countProp = data.GetType().GetProperty("Count");
+            int dataCount = (int)(countProp?.GetValue(data) ?? 0);
+            
+            object? cellDesc = null;
+            if (dataCount == 0)
+            {
+                var addMethod = data.GetType().GetMethod("Add", BindingFlags.Public | BindingFlags.Instance, null, Type.EmptyTypes, null);
+                cellDesc = addMethod?.Invoke(data, null);
+                Console.WriteLine("✓ تم إنشاء خلية قيمة جديدة");
+            }
+            else
+            {
+                var itemProp = data.GetType().GetProperty("Item", new[] { typeof(int) });
+                cellDesc = itemProp?.GetValue(data, new object[] { 0 });
+                Console.WriteLine("✓ تم استخدام الخلية الموجودة");
+            }
+            
+            if (cellDesc != null)
+            {
+                // تعيين التعبير
+                cellDesc.GetType().GetProperty("Expression")?.SetValue(cellDesc, "[DynamicTable.Sales]");
+                
+                // محاولة تعيين دالة التجميع
+                var funcProp = cellDesc.GetType().GetProperty("Function");
+                if (funcProp != null)
+                {
+                    try
+                    {
+                        var enumType = funcProp.PropertyType;
+                        var sumValue = Enum.Parse(enumType, "Sum", ignoreCase: true);
+                        funcProp.SetValue(cellDesc, sumValue);
+                        Console.WriteLine("✓ تم تعيين القيمة: Sum(Sales)");
+                    }
+                    catch
+                    {
+                        Console.WriteLine("✓ تم تعيين القيمة: Sales (بدون تجميع)");
+                    }
+                }
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"✗ خطأ في إعداد القيم: {ex.Message}");
+    }
+    
+    // بناء قالب المصفوفة قبل التحضير
+    try
+    {
+        var buildMethod = matrix.GetType().GetMethod("ManualBuild", BindingFlags.Public | BindingFlags.Instance);
+        if (buildMethod != null)
+        {
+            buildMethod.Invoke(matrix, null);
+            Console.WriteLine("✓ تم بناء قالب المصفوفة");
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"⚠ تحذير: لم يتم العثور على ManualBuild: {ex.Message}");
+    }
+    
+    Console.WriteLine("\n--- تكوين Matrix1 اكتمل ---");
+    Console.WriteLine($"مصدر البيانات: {matrix.DataSource?.Name ?? "غير محدد"}");
+}
+else
+{
+    Console.WriteLine("⚠ لم يتم العثور على Matrix1 في التقرير!");
+}
+
+// عرض التقرير
+try
+{
+    Console.WriteLine("\n--- بدء تجهيز التقرير ---");
+    report.Prepare();
+    Console.WriteLine("✓ تم تجهيز التقرير بنجاح");
+    
+    // تصدير إلى PDF
+    using PDFSimpleExport pdf = new PDFSimpleExport();
+    string outputPath = "Report.pdf";
+    report.Export(pdf, outputPath);
+    Console.WriteLine($"✓ تم تصدير التقرير إلى: {outputPath}");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"\n✗✗✗ خطأ في تجهيز التقرير ✗✗✗");
+    Console.WriteLine($"الرسالة: {ex.Message}");
+    Console.WriteLine($"النوع: {ex.GetType().Name}");
+    if (ex.InnerException != null)
+    {
+        Console.WriteLine($"الخطأ الداخلي: {ex.InnerException.Message}");
+    }
+    Console.WriteLine($"\nStack Trace:\n{ex.StackTrace}");
+    throw;
+}

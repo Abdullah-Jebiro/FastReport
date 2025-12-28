@@ -1,0 +1,88 @@
+﻿// تحميل التقرير
+using FastReport;
+using FastReport.Export.PdfSimple;
+using FastReport.Table;
+using FastReport.Utils;
+
+using Report report = new Report();
+report.Load("C:\\Projects\\dotnet\\FastReport\\FastReport\\تجريب.frx");
+
+// تمرير قيمة لمتحول (Variable) داخل التقرير
+//report.SetParameterValue("name", "أحمد علي");
+report.SetParameterValue("test1", "حسين");
+//report.SetParameterValue("test1", "عيسى");
+
+// الحصول على الـ TableObject حسب الاسم
+TableObject? table = report.FindObject("Table1") as TableObject;
+if (table == null)
+    throw new Exception("لم يتم العثور على الجدول داخل التقرير");
+
+// التأكد من عدد الأعمدة
+if (table.ColumnCount < 3)
+    table.ColumnCount = 3;
+
+// إعادة تهيئة الصفوف مع الإبقاء على صف الرأس فقط
+table.RowCount = 1; // صف الرأس فقط
+
+// تعيين رؤوس الأعمدة (اختياري إذا لم تكن داخل التصميم)
+table[0, 0].Text = "ID";
+table[1, 0].Text = "الاسم";
+table[2, 0].Text = "القيمة";
+
+// تنسيق صف الرأس + مسافات داخلية (Padding)
+for (int col = 0; col < 3; col++)
+{
+    var cell = table[col, 0];
+    cell.Border.Lines = BorderLines.All;
+    cell.HorzAlign = HorzAlign.Center;
+    cell.VertAlign = VertAlign.Center;
+    cell.Padding = new Padding(6, 4, 6, 4); // يسار، أعلى، يمين، أسفل
+}
+
+// بيانات ديناميكية من الكود
+var data = new[]
+{
+    new { Id = 1, Name = "سيارة جيب", Value = 45000 },
+    new { Id = 2, Name = "حاسوب محمول", Value = 1800 },
+    new { Id = 3, Name = "هاتف ذكي", Value = 700 },
+};
+
+// تعبئة الجدول
+int rowIndex = 1;
+foreach (var item in data)
+{
+    table.RowCount++;
+
+    table[0, rowIndex].Text = item.Id.ToString();
+    table[1, rowIndex].Text = item.Name;
+    table[2, rowIndex].Text = item.Value.ToString("N0");
+
+    // تنسيق الخلايا + مسافات داخلية (Padding)
+    for (int col = 0; col < 3; col++)
+    {
+        var cell = table[col, rowIndex];
+        cell.Border.Lines = BorderLines.All;
+        cell.HorzAlign = HorzAlign.Center;
+        cell.VertAlign = VertAlign.Center;
+        cell.Padding = new Padding(6, 4, 6, 4); // يسار، أعلى، يمين، أسفل
+    }
+
+    rowIndex++;
+}
+
+// تجهيز التقرير
+report.Prepare();
+
+// تصدير إلى PDF
+using PDFSimpleExport pdf = new PDFSimpleExport();
+string outputPath = "CustomerReport2.pdf";
+report.Export(pdf, outputPath);
+
+//// فتح الملف مباشرة بعد التوليد (على ويندوز مثلاً)
+//System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+//{
+//    FileName = outputPath,
+//    UseShellExecute = true
+//});
+
+Console.WriteLine("✅ تم توليد التقرير وفتحه بنجاح!");

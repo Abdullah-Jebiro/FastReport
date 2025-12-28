@@ -1,0 +1,152 @@
+﻿// 🔹 إنشاء التقرير
+using FastReport;
+using FastReport.Export.PdfSimple;
+using FastReport.Utils;
+using System.Data;
+using System.Drawing;
+using System.IO;
+
+Report report = new Report();
+
+// 🔹 إنشاء صفحة جديدة
+ReportPage page = new ReportPage();
+report.Pages.Add(page);
+
+// ========== HEADER ==========
+PageHeaderBand header = new PageHeaderBand();
+header.Height = 50;
+page.Bands.Add(header);
+
+// إعداد تخطيط الهيدر: يمين اسم المؤسسة - وسط "تقرير اصل" - يسار شعار
+float headerWidth = Units.Centimeters * 19;
+float margin = Units.Centimeters * 0.5f;
+
+// يمين: اسم المؤسسة
+float rightWidth = Units.Centimeters * 6f;
+float rightX = headerWidth - rightWidth - margin;
+TextObject orgName = new TextObject()
+{
+    Bounds = new RectangleF(rightX, 5, rightWidth, 40),
+    Text = "اسم المؤسسة",
+    Font = new Font("Cairo", 12, FontStyle.Bold),
+    HorzAlign = HorzAlign.Right,
+    RightToLeft = true
+};
+header.Objects.Add(orgName);
+
+// الوسط: "تقرير اصل"
+float centerWidth = Units.Centimeters * 7f;
+float centerX = (headerWidth - centerWidth) / 2f;
+TextObject reportTitle = new TextObject()
+{
+    Bounds = new RectangleF(centerX, 5, centerWidth, 40),
+    Text = "تقرير اصل",
+    Font = new Font("Cairo", 16, FontStyle.Bold),
+    HorzAlign = HorzAlign.Center,
+    RightToLeft = true
+};
+header.Objects.Add(reportTitle);
+
+// يسار: صورة الشعار (logo.png في نفس مجلد التشغيل)
+float logoWidth = Units.Centimeters * 3.5f;
+float logoX = margin;
+string logoPath = Path.Combine(AppContext.BaseDirectory, "logo.png");
+if (File.Exists(logoPath))
+{
+    PictureObject logo = new PictureObject()
+    {
+        Bounds = new RectangleF(logoX, 5, logoWidth, 40)
+    };
+    logo.Image = Image.FromFile(logoPath);
+    header.Objects.Add(logo);
+}
+else
+{
+    // بديل نصي في حال عدم توفر الصورة
+    TextObject logoFallback = new TextObject()
+    {
+        Bounds = new RectangleF(logoX, 5, logoWidth, 40),
+        Text = "LOGO",
+        Font = new Font("Cairo", 10, FontStyle.Italic),
+        HorzAlign = HorzAlign.Left,
+        RightToLeft = true
+    };
+    header.Objects.Add(logoFallback);
+}
+
+//// ========== BODY ==========
+//DataBand dataBand = new DataBand();
+//dataBand.Height = 300;
+//page.Bands.Add(dataBand);
+
+//// إنشاء جدول بيانات وهمي
+//DataTable table = new DataTable("Sales");
+//table.Columns.Add("المنتج");
+//table.Columns.Add("الكمية");
+//table.Columns.Add("السعر");
+
+//table.Rows.Add("حاسوب محمول", "5", "1200");
+//table.Rows.Add("هاتف ذكي", "10", "800");
+//table.Rows.Add("سماعات", "20", "100");
+
+//// ربط البيانات بالتقرير
+//report.RegisterData(table, "Sales");
+//dataBand.DataSource = report.GetDataSource("Sales");
+
+//// إضافة حقول
+//TextObject productText = new TextObject();
+//productText.Bounds = new RectangleF(0, 0, 200, 20);
+//productText.Text = "[Sales.المنتج]";
+//productText.Font = new Font("Cairo", 12);
+//productText.RightToLeft = true;
+//dataBand.Objects.Add(productText);
+
+//TextObject qtyText = new TextObject();
+//qtyText.Bounds = new RectangleF(220, 0, 100, 20);
+//qtyText.Text = "[Sales.الكمية]";
+//qtyText.Font = new Font("Cairo", 12);
+//dataBand.Objects.Add(qtyText);
+
+//TextObject priceText = new TextObject();
+//priceText.Bounds = new RectangleF(340, 0, 100, 20);
+//priceText.Text = "[Sales.السعر]";
+//priceText.Font = new Font("Cairo", 12);
+//dataBand.Objects.Add(priceText);
+
+//// ========== FOOTER ==========
+//PageFooterBand footer = new PageFooterBand();
+//footer.Height = 30;
+//page.Bands.Add(footer);
+
+//TextObject footerText = new TextObject();
+//footerText.Bounds = new RectangleF(0, 0, Units.Centimeters * 19, 20);
+//footerText.Text = "صفحة [Page#] من [TotalPages#]";
+//footerText.Font = new Font("Cairo", 10, FontStyle.Italic);
+//footerText.HorzAlign = HorzAlign.Right;
+//footerText.RightToLeft = true;
+//footer.Objects.Add(footerText);
+
+// ========== WATERMARK ==========
+//page.Watermark.Enabled = true;
+//page.Watermark.Image = Image.FromFile("C:\\Projects\\dotnet\\FastReport\\watermark.png"); // ✅ مسار الصورة
+//page.Watermark.ImageSize = WatermarkImageSize.Zoom;
+//page.Watermark.ShowImageOnTop = false;
+//page.Watermark.ShowTextOnTop = true; // لتظهر فوق المحتوى
+
+// ========== إنشاء التقرير ==========
+report.Prepare();
+
+// ========== تصدير إلى PDF ==========
+using var pdf = new FastReport.Export.PdfSimple.PDFSimpleExport()
+{
+    //EmbeddingFonts = true,     // ✅ تضمين الخطوط العربية داخل الملف
+    ShowProgress = false,
+    Subject = "تقرير مبيعات باللغة العربية",
+    //Quality = 95
+    
+};
+
+string filePath = "تقرير_المبيعات.pdf";
+report.Export(pdf, filePath);
+
+Console.WriteLine($"✅ تم إنشاء التقرير: {filePath}");

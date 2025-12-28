@@ -1,0 +1,102 @@
+﻿// 🔹 إنشاء التقرير
+using FastReport;
+using FastReport.Export.PdfSimple;
+using FastReport.Utils;
+using System.Data;
+using System.Drawing;
+
+Report report = new Report();
+
+// 🔹 إنشاء صفحة جديدة
+ReportPage page = new ReportPage();
+report.Pages.Add(page);
+
+// ========== HEADER ==========
+PageHeaderBand header = new PageHeaderBand();
+header.Height = 50;
+page.Bands.Add(header);
+
+TextObject headerText = new TextObject();
+headerText.Bounds = new RectangleF(0, 0, Units.Centimeters * 19, 40);
+headerText.Text = "تقرير المبيعات الشهري";
+headerText.Font = new Font("Cairo", 16, FontStyle.Bold);
+headerText.HorzAlign = HorzAlign.Center;
+headerText.RightToLeft = true;
+header.AddChild(headerText);
+
+//// ========== BODY ==========
+//DataBand dataBand = new DataBand();
+//dataBand.Height = 300;
+//page.Bands.Add(dataBand);
+
+//// إنشاء جدول بيانات وهمي
+//DataTable table = new DataTable("Sales");
+//table.Columns.Add("المنتج");
+//table.Columns.Add("الكمية");
+//table.Columns.Add("السعر");
+
+//table.Rows.Add("حاسوب محمول", "5", "1200");
+//table.Rows.Add("هاتف ذكي", "10", "800");
+//table.Rows.Add("سماعات", "20", "100");
+
+//// ربط البيانات بالتقرير
+//report.RegisterData(table, "Sales");
+//dataBand.DataSource = report.GetDataSource("Sales");
+
+//// إضافة حقول
+//TextObject productText = new TextObject();
+//productText.Bounds = new RectangleF(0, 0, 200, 20);
+//productText.Text = "[Sales.المنتج]";
+//productText.Font = new Font("Cairo", 12);
+//productText.RightToLeft = true;
+//dataBand.Objects.Add(productText);
+
+//TextObject qtyText = new TextObject();
+//qtyText.Bounds = new RectangleF(220, 0, 100, 20);
+//qtyText.Text = "[Sales.الكمية]";
+//qtyText.Font = new Font("Cairo", 12);
+//dataBand.Objects.Add(qtyText);
+
+//TextObject priceText = new TextObject();
+//priceText.Bounds = new RectangleF(340, 0, 100, 20);
+//priceText.Text = "[Sales.السعر]";
+//priceText.Font = new Font("Cairo", 12);
+//dataBand.Objects.Add(priceText);
+
+//// ========== FOOTER ==========
+//PageFooterBand footer = new PageFooterBand();
+//footer.Height = 30;
+//page.Bands.Add(footer);
+
+//TextObject footerText = new TextObject();
+//footerText.Bounds = new RectangleF(0, 0, Units.Centimeters * 19, 20);
+//footerText.Text = "صفحة [Page#] من [TotalPages#]";
+//footerText.Font = new Font("Cairo", 10, FontStyle.Italic);
+//footerText.HorzAlign = HorzAlign.Right;
+//footerText.RightToLeft = true;
+//footer.Objects.Add(footerText);
+
+// ========== WATERMARK ==========
+//page.Watermark.Enabled = true;
+//page.Watermark.Image = Image.FromFile("C:\\Projects\\dotnet\\FastReport\\watermark.png"); // ✅ مسار الصورة
+//page.Watermark.ImageSize = WatermarkImageSize.Zoom;
+//page.Watermark.ShowImageOnTop = false;
+//page.Watermark.ShowTextOnTop = true; // لتظهر فوق المحتوى
+
+// ========== إنشاء التقرير ==========
+report.Prepare();
+
+// ========== تصدير إلى PDF ==========
+using var pdf = new FastReport.Export.PdfSimple.PDFSimpleExport()
+{
+    //EmbeddingFonts = true,     // ✅ تضمين الخطوط العربية داخل الملف
+    ShowProgress = false,
+    Subject = "تقرير مبيعات باللغة العربية",
+    //Quality = 95
+    
+};
+
+string filePath = "تقرير_المبيعات.pdf";
+report.Export(pdf, filePath);
+
+Console.WriteLine($"✅ تم إنشاء التقرير: {filePath}");

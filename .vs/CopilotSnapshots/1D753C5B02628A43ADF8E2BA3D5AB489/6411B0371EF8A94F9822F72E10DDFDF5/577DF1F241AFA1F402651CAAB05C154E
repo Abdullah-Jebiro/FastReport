@@ -1,0 +1,129 @@
+﻿// تحميل التقرير (فاضي أو فيه Matrix)
+using FastReport;
+using FastReport.Export.PdfSimple;
+using FastReport.Matrix;
+using FastReport.Table;
+using FastReport.Utils;
+using System.Data;
+using System.Reflection;
+
+
+Report report = new Report();
+report.Load("C:\\Projects\\dotnet\\FastReport\\FastReport\\Untitled.frx");
+
+// إنشاء DataTable وقت التشغيل
+DataTable dt = new DataTable("DynamicTable");
+dt.Columns.Add("Category", typeof(string));
+dt.Columns.Add("Product", typeof(string));
+dt.Columns.Add("Sales", typeof(decimal));
+
+dt.Rows.Add("Electronics", "Phone", 500);
+dt.Rows.Add("Electronics", "Laptop", 1200);
+dt.Rows.Add("Clothes", "Shirt", 35);
+dt.Rows.Add("Clothes", "Jeans", 80);
+
+// تمرير البيانات للتقرير
+report.RegisterData(dt, "DynamicTable");
+report.GetDataSource("DynamicTable").Enabled = true;
+
+// دالة مساعدة لإضافة Descriptor بالتأمل بشكل آمن
+static object? AddDescriptor(object? collection, Type descriptorType, string expression)
+{
+    if (collection == null) return null;
+
+    // إنشاء كائن الوصف
+    var desc = Activator.CreateInstance(descriptorType);
+    if (desc == null) return null;
+
+    // تعيين التعبير
+    descriptorType.GetProperty("Expression")?.SetValue(desc, expression);
+
+    // استدعاء Add(item) للـ collection (توقّع باراميتر واحد)
+    var addOverloads = collection.GetType().GetMethods(BindingFlags.Public | BindingFlags.Instance);
+    MethodInfo? addMethod = null;
+    foreach (var m in addOverloads)
+    {
+        if (m.Name == "Add")
+        {
+            var ps = m.GetParameters();
+            if (ps.Length == 1)
+            {
+                addMethod = m;
+                break;
+            }
+        }
+    }
+    addMethod?.Invoke(collection, new object[] { desc });
+    return desc;
+}
+
+// الوصول إلى الـ Matrix وربطه بمصدر البيانات + تعريف rows/columns/cells برمجياً بطريقة متوافقة
+var matrix = report.FindObject("Matrix1") as FastReport.Matrix.MatrixObject;
+if (matrix != null)
+{
+    matrix.DataSource = report.GetDataSource("DynamicTable");
+
+    // تنظيف أي تعريفات سابقة بأمان
+    void SafeClear(string propName)
+    {
+        var prop = matrix.GetType().GetProperty(propName);
+        var coll = prop?.GetValue(matrix);
+        var clear = coll?.GetType().GetMethod("Clear", BindingFlags.Public | BindingFlags.Instance, new Type[] { });
+        clear?.Invoke(coll, null);
+    }
+    SafeClear("Rows");
+    SafeClear("Columns");
+
+    // اكتشاف خصائص المصفوفة الموجودة في نسختك
+    var asm = matrix.GetType().Assembly;
+    var rowDescType = asm.GetType("FastReport.Matrix.MatrixHeaderDescriptor");
+    var cellDescType = asm.GetType("FastReport.Matrix.MatrixCellDescriptor");
+
+    // إضافة صفوف
+    var rowsProp = matrix.GetType().GetProperty("Rows");
+    var rows = rowsProp?.GetValue(matrix);
+    if (rowDescType != null && rows != null)
+    {
+        AddDescriptor(rows, rowDescType, "[DynamicTable.Category]");
+    }
+
+    // إضافة أعمدة
+    var colsProp = matrix.GetType().GetProperty("Columns");
+    var cols = colsProp?.GetValue(matrix);
+    if (rowDescType != null && cols != null)
+    {
+        AddDescriptor(cols, rowDescType, "[DynamicTable.Product]");
+    }
+
+    // إضافة الخلايا/القيم
+    // قد تختلف الخاصية باختلاف النسخة، فنجرب أكثر من اسم
+    PropertyInfo? valuesProp = null;
+    foreach (var name in new[] { "Cells", "Measures", "Data", "Values" })
+    {
+        valuesProp = matrix.GetType().GetProperty(name);
+        if (valuesProp != null) break;
+    }
+    var values = valuesProp?.GetValue(matrix);
+    if (cellDescType != null && values != null)
+    {
+        var cell = AddDescriptor(values, cellDescType, "Sum([DynamicTable.Sales])");
+        // تعيين دالة التجميع إن توفرت
+        var funcProp = cell?.GetType().GetProperty("Function");
+        if (funcProp != null)
+        {
+            try
+            {
+                var enumType = funcProp.PropertyType;
+                var sumNamed = System.Enum.Parse(enumType, "Sum", ignoreCase: true);
+                funcProp.SetValue(cell, sumNamed);
+            }
+            catch { }
+        }
+    }
+}
+
+// عرض التقرير
+report.Prepare();
+using PDFSimpleExport pdf = new PDFSimpleExport();
+string outputPath = "Report.pdf";
+report.Export(pdf, outputPath);
